@@ -1,0 +1,18 @@
+0 verbose cli D:\node22\nodejs\node.exe D:\node22\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.9.0
+2 info using node@v22.12.0
+3 silly config load:file:D:\node22\nodejs\node_modules\npm\npmrc
+4 silly config load:file:E:\WorkSpace\IDEA\AYXYOJ\hoj-vue\.npmrc
+5 silly config load:file:C:\Users\Chan\.npmrc
+6 silly config load:file:E:\WorkSpace\IDEA\AYXYOJ\hoj-vue\node_global\etc\npmrc
+7 verbose title npm build
+8 verbose argv "build"
+9 verbose logfile logs-max:10 dir:E:\WorkSpace\IDEA\AYXYOJ\hoj-vue\node_cache\_logs\2025-10-29T08_21_34_297Z-
+10 verbose logfile E:\WorkSpace\IDEA\AYXYOJ\hoj-vue\node_cache\_logs\2025-10-29T08_21_34_297Z-debug-0.log
+11 silly logfile start cleaning logs, removing 1 files
+12 verbose cwd E:\WorkSpace\IDEA\AYXYOJ\hoj-vue
+13 verbose os Windows_NT 10.0.19045
+14 verbose node v22.12.0
+15 verbose npm  v10.9.0
+16 verbose exit 1
+17 verbose code 1

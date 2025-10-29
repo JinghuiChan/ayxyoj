@@ -1,0 +1,13 @@
+0 verbose cli D:\node22\nodejs\node.exe D:\node22\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.9.0
+2 info using node@v22.12.0
+3 silly config load:file:D:\node22\nodejs\node_modules\npm\npmrc
+4 silly config load:file:E:\WorkSpace\IDEA\AYXYOJ\hoj-vue\.npmrc
+5 silly config load:file:C:\Users\Chan\.npmrc
+6 silly config load:file:E:\WorkSpace\IDEA\AYXYOJ\hoj-vue\node_global\etc\npmrc
+7 verbose title npm run serve
+8 verbose argv "run" "serve"
+9 verbose logfile logs-max:10 dir:E:\WorkSpace\IDEA\AYXYOJ\hoj-vue\node_cache\_logs\2025-10-18T08_44_07_109Z-
+10 verbose logfile E:\WorkSpace\IDEA\AYXYOJ\hoj-vue\node_cache\_logs\2025-10-18T08_44_07_109Z-debug-0.log
+11 silly logfile start cleaning logs, removing 1 files
+12 silly logfile done cleaning log files

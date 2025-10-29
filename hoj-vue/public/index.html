@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <link rel="icon" href="<%= BASE_URL %>favicon.ico">
+  <!-- 使用CDN的CSS文件 -->
+  <% for (var i in htmlWebpackPlugin.options.cdn &&
+  htmlWebpackPlugin.options.cdn.css) { %>
+  <link
+          href="<%= htmlWebpackPlugin.options.cdn.css[i] %>"
+          rel="stylesheet"
+  />
+  <% } %>
+  <!-- 使用CDN的CSS文件 -->
+  <title>AYXY OnlineJudge</title>
+  <script>
+    // IE 10 and earlier
+    if (window.navigator.userAgent.indexOf('MSIE ') > 0 &&
+      window.confirm('Your browser is not supported, click \'OK\' to update')) {
+      window.location = 'http://outdatedbrowser.com'
+    }
+  </script>
+  <style>
+      :root {
+          --yellow: #ffdd44;
+          --blue: #44bbff;
+          --pink: #ff66aa;
+          --green: #66dd66;
+          --orange: #ff9944;
+          --red: #ff5555;
+          --purple: #aa66ff;
+          --bg-color: #f8f9fa;
+      }
+
+      /* 重置样式，避免项目冲突 */
+      .cartoon-loader * {
+          margin: 0 !important;
+          padding: 0 !important;
+          box-sizing: border-box !important;
+      }
+
+      /* 全屏加载容器 - 增强层级和隔离性 */
+      .cartoon-loader {
+          position: fixed !important;
+          top: 0 !important;
+          left: 0 !important;
+          width: 100vw !important;
+          height: 100vh !important;
+          background-color: var(--bg-color) !important;
+          display: flex !important;
+          flex-direction: column !important;
+          justify-content: center !important;
+          align-items: center !important;
+          z-index: 99999 !important; /* 提高层级避免被覆盖 */
+          transition: opacity 0.8s ease-out !important;
+          overflow: hidden !important;
+          pointer-events: all !important;
+      }
+
+      /* 动画容器 - 增强定位稳定性 */
+      .cartoon-animation {
+          position: relative !important;
+          width: 220px !important;
+          height: 220px !important;
+          transform: translateZ(0) !important; /* 触发GPU加速 */
+      }
+
+      /* 卡通形状元素 */
+      .cartoon-shape {
+          position: absolute !important;
+          border-radius: 20px !important;
+          /* 增强阴影兼容性 */
+          filter: drop-shadow(0 5px 3px rgba(0,0,0,0.15)) !important;
+          -webkit-filter: drop-shadow(0 5px 3px rgba(0,0,0,0.15)) !important;
+          transform: translateZ(0) !important;
+      }
+
+      /* 圆形 */
+      .circle {
+          width: 60px !important;
+          height: 60px !important;
+          border-radius: 50% !important;
+          background-color: var(--yellow) !important;
+          top: 20px !important;
+          left: 50% !important;
+          transform: translateX(-50%) !important;
+          animation: bounce-circle 2s infinite ease-in-out !important;
+      }
+
+      /* 正方形 */
+      .square {
+          width: 50px !important;
+          height: 50px !important;
+          background-color: var(--blue) !important;
+          top: 100px !important;
+          left: 30% !important;
+          animation: bounce-square 2.2s infinite ease-in-out !important;
+      }
+
+      /* 三角形 */
+      .triangle {
+          width: 0 !important;
+          height: 0 !important;
+          border-left: 28px solid transparent !important;
+          border-right: 28px solid transparent !important;
+          border-bottom: 50px solid var(--pink) !important;
+          top: 100px !important;
+          right: 30% !important;
+          animation: bounce-triangle 1.8s infinite ease-in-out !important;
+      }
+
+      /* 增强光影效果兼容性 */
+      .cartoon-glow {
+          position: absolute !important;
+          border-radius: 50% !important;
+          opacity: 0.6 !important;
+          /* 多浏览器兼容模糊效果 */
+          filter: blur(30px) !important;
+          -webkit-filter: blur(30px) !important;
+          -moz-filter: blur(30px) !important;
+          -ms-filter: blur(30px) !important;
+          transform: translateZ(0) !important;
+          z-index: -1 !important; /* 确保在形状下方 */
+      }
+
+      .glow-yellow {
+          width: 120px !important;
+          height: 120px !important;
+          background-color: var(--yellow) !important;
+          top: 20px !important;
+          left: 50% !important;
+          transform: translateX(-50%) !important;
+          animation: pulse-glow 2s infinite ease-in-out !important;
+      }
+
+      .glow-blue {
+          width: 100px !important;
+          height: 100px !important;
+          background-color: var(--blue) !important;
+          top: 100px !important;
+          left: 30% !important;
+          animation: pulse-glow 2.2s 0.3s infinite ease-in-out !important;
+      }
+
+      .glow-pink {
+          width: 100px !important;
+          height: 100px !important;
+          background-color: var(--pink) !important;
+          top: 100px !important;
+          right: 30% !important;
+          animation: pulse-glow 1.8s 0.5s infinite ease-in-out !important;
+      }
+
+      /* 卡通星星装饰 */
+      .star {
+          position: absolute !important;
+          background-color: var(--orange) !important;
+          clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%) !important;
+          -webkit-clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%) !important;
+          animation: twinkle 3s infinite ease-in-out !important;
+      }
+
+      .star:nth-child(1) { width: 15px !important; height: 15px !important; top: 10% !important; left: 20% !important; animation-delay: 0s !important; }
+      .star:nth-child(2) { width: 10px !important; height: 10px !important; top: 80% !important; left: 70% !important; animation-delay: 0.5s !important; }
+      .star:nth-child(3) { width: 12px !important; height: 12px !important; top: 30% !important; left: 80% !important; animation-delay: 1s !important; }
+      .star:nth-child(4) { width: 8px !important; height: 8px !important; top: 70% !important; left: 25% !important; animation-delay: 1.5s !important; }
+
+      /* 彩虹进度条 */
+      .rainbow-bar {
+          position: absolute !important;
+          width: 180px !important;
+          height: 12px !important;
+          bottom: 20px !important;
+          left: 50% !important;
+          transform: translateX(-50%) !important;
+          border-radius: 6px !important;
+          overflow: hidden !important;
+          background-color: #eee !important;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.1) inset !important;
+      }
+
+      .rainbow-fill {
+          position: absolute !important;
+          height: 100% !important;
+          width: 0% !important;
+          /* 修复渐变变量问题 */
+          background: linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--green), var(--blue), var(--purple)) !important;
+          background-size: 300% 100% !important;
+          animation: fill-progress 3s infinite linear, rainbow-flow 5s infinite linear !important;
+      }
+
+      /* 加载文本 */
+      .cartoon-text {
+          margin-top: 60px !important;
+          color: #555 !important;
+          font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif !important;
+          font-size: 22px !important;
+          font-weight: bold !important;
+          letter-spacing: 1px !important;
+          animation: bounce-text 2s infinite ease-in-out !important;
+          text-align: center !important;
+      }
+
+      /* 动画关键帧 - 增强兼容性 */
+      @keyframes bounce-circle {
+          0%, 100% { transform: translate(-50%, 0) scale(1) !important; }
+          50% { transform: translate(-50%, 20px) scale(1.1) !important; }
+      }
+
+      @keyframes bounce-square {
+          0%, 100% { transform: translateY(0) rotate(0deg) !important; }
+          50% { transform: translateY(15px) rotate(5deg) !important; }
+      }
+
+      @keyframes bounce-triangle {
+          0%, 100% { transform: translateY(0) rotate(0deg) !important; }
+          50% { transform: translateY(15px) rotate(-5deg) !important; }
+      }
+
+      @keyframes pulse-glow {
+          0%, 100% { transform: scale(1) !important; opacity: 0.5 !important; }
+          50% { transform: scale(1.2) !important; opacity: 0.8 !important; }
+      }
+
+      @keyframes twinkle {
+          0%, 100% { transform: scale(1) !important; opacity: 0.6 !important; }
+          50% { transform: scale(1.3) !important; opacity: 1 !important; }
+      }
+
+      @keyframes fill-progress {
+          0% { width: 0% !important; }
+          100% { width: 100% !important; }
+      }
+
+      @keyframes rainbow-flow {
+          0% { background-position: 0% 50% !important; }
+          100% { background-position: 300% 50% !important; }
+      }
+
+      @keyframes bounce-text {
+          0%, 100% { transform: translateY(0) !important; }
+          50% { transform: translateY(-8px) !important; }
+      }
+
+      /* 隐藏动画 */
+      .cartoon-loader.hidden {
+          opacity: 0 !important;
+          pointer-events: none !important;
+          transition: opacity 0.8s ease-out, visibility 0.8s linear !important;
+          visibility: hidden !important;
+      }
+
+      /* 页面内容样式 */
+      .page-content {
+          display: none;
+          max-width: 800px;
+          margin: 0 auto;
+          padding: 4rem 2rem;
+          font-family: 'Arial Rounded MT Bold', sans-serif;
+      }
+  </style>
+</head>
+
+<body>
+  <noscript>
+    <strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled.
+      Please enable it to continue.</strong>
+  </noscript>
+  <!-- div id="app"></div>
+
+  <div id="app-loader">
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square last"></div>
+    <div class="square clear"></div>
+    <div class="square"></div>
+    <div class="square last"></div>
+    <div class="square clear"></div>
+    <div class="square "></div>
+    <div class="square last"></div>
+    <div class="loader-content">
+      <span>Loading...</span>
+    </div>
+
+  </div> -->
+
+  <!-- 卡通风格加载动画 -->
+  <div class="cartoon-loader">
+      <div class="cartoon-animation">
+          <!-- 光影效果（放在最底层） -->
+          <div class="cartoon-glow glow-yellow"></div>
+          <div class="cartoon-glow glow-blue"></div>
+          <div class="cartoon-glow glow-pink"></div>
+
+          <!-- 卡通形状 -->
+          <div class="cartoon-shape circle"></div>
+          <div class="cartoon-shape square"></div>
+          <div class="cartoon-shape triangle"></div>
+
+          <!-- 装饰星星 -->
+          <div class="star"></div>
+          <div class="star"></div>
+          <div class="star"></div>
+          <div class="star"></div>
+
+          <!-- 彩虹进度条 -->
+          <div class="rainbow-bar">
+              <div class="rainbow-fill"></div>
+          </div>
+      </div>
+
+      <!-- 加载文本 -->
+      <div class="cartoon-text">Loading......</div>
+  </div>
+
+  <script>
+      // 初始化时确保光影效果正常显示
+      document.addEventListener('DOMContentLoaded', function() {
+          // 修复可能的CSS变量未定义问题
+          const style = getComputedStyle(document.documentElement);
+          if (!style.getPropertyValue('--red')) {
+              document.documentElement.style.setProperty('--red', '#ff5555');
+          }
+          if (!style.getPropertyValue('--purple')) {
+              document.documentElement.style.setProperty('--purple', '#aa66ff');
+          }
+
+          // 强制重绘以确保光影效果显示
+          setTimeout(() => {
+              const loader = document.querySelector('.cartoon-loader');
+              loader.style.display = 'none';
+              setTimeout(() => {
+                  loader.style.display = 'flex';
+              }, 50);
+          }, 100);
+      });
+
+      // 页面加载完成后隐藏加载动画
+      window.addEventListener('load', function() {
+          setTimeout(() => {
+              document.querySelector('.cartoon-loader').classList.add('hidden');
+              // 如果需要显示页面内容，取消下面一行的注释
+              // document.querySelector('.page-content').style.display = 'block';
+          }, 4000);
+      });
+  </script>
+  <!-- 使用CDN的JS文件 -->
+  <% for (var i in htmlWebpackPlugin.options.cdn &&
+  htmlWebpackPlugin.options.cdn.js) { %>
+  <script src="<%= htmlWebpackPlugin.options.cdn.js[i] %>"></script>
+  <% } %>
+  <!-- 使用CDN的JS文件 -->
+</body>
+</html>
